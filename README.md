@@ -30,9 +30,10 @@ sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-nld
 
 ## Installation
 
-From the repository root, package the extension:
+From the repository root, compile the settings schema and package the extension:
 
 ```sh
+glib-compile-schemas schemas
 gnome-extensions pack --force --out-dir=dist .
 ```
 
@@ -42,4 +43,3 @@ Then install and enable the generated package:
 gnome-extensions install --force dist/screenshot-ocr@shinsekai.tech.shell-extension.zip
 gnome-extensions enable screenshot-ocr@shinsekai.tech
 ```
-
