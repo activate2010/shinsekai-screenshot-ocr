@@ -1,8 +1,12 @@
 {
-    "uuid": "screenshot-ocr@nbubis.github.com",
-    "name": "Screenshot OCR",
-    "description": "Run OCR on screenshots and copy text to clipboard",
-    "shell-version": [ "49" ],
-    "settings-schema": "org.gnome.shell.extensions.screenshot-ocr",
-    "url": "https://github.com/nbubis/gnome-screenshot-ocr"
+    "uuid": "screenshot-ocr@shinsekai.tech",
+    "name": "Shinsekai Screenshot OCR",
+    "description": "Capture a selected screen region, recognize text with Tesseract OCR, and copy it to the clipboard.",
+    "shell-version": [
+        "49",
+        "50",
+        "51"
+    ],
+    "settings-schema": "org.gnome.shell.extensions.shinsekai-screenshot-ocr",
+    "url": "https://github.com/activate2010/shinsekai-screenshot-ocr"
 }
