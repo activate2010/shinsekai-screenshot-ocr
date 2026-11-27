@@ -1,24 +1,45 @@
-
 # Shinsekai Screenshot OCR
 
-A Gnome Shell extension that passes screenshots through an OCR engine and places the text on the clipboard. 
+A GNOME Shell extension that adds an OCR mode to the screenshot UI. It sends a selected screen region to Tesseract and copies the recognized text to the clipboard.
 
+## Upstream and attribution
 
-# Usage
+This repository is a maintained fork of [nbubis/gnome-screenshot-ocr](https://github.com/nbubis/gnome-screenshot-ocr), originally authored by Nathaniel Bubis and subsequently improved with contributions from other developers. The upstream MIT licence and copyright notice are retained in [LICENSE](LICENSE). Shinsekai-specific maintenance and changes are developed in this repository.
 
-To use, simply use the print screen key (or whatever shortcut currently takes screenshots). 
+## Usage
 
-<img width="431" height="235" alt="image" src="https://github.com/user-attachments/assets/596cf1d9-6407-455c-b3b8-d4b41df9a9d0" />
+Open the GNOME screenshot UI with the Print Screen key, select the area-selection mode, and choose the OCR (`<>`) button. Recognized text is copied to the clipboard.
 
-Select the "<>" icon, and any text appearing in the image and detected by the OCR will be copied onto the clipboard.
+The extension preferences let you enable or disable installed Tesseract languages and change their recognition priority.
 
-To disable / enable languages and determine their OCR priority, you can edit the settings using the extension manager.
+## Dependencies
 
-<img width="690" height="626" alt="image" src="https://github.com/user-attachments/assets/e12e609b-f80d-4fa6-985a-30ed2196227b" />
+Tesseract OCR and the language data you want to use must be installed.
 
-# Installation
+Fedora:
 
-Requires tesseract, which may be installed via `sudo apt install tesseract-ocr libtesseract-dev`
+```sh
+sudo dnf install tesseract tesseract-langpack-eng tesseract-langpack-nld
+```
 
-May be installed by running `gnome-extensions install --force screenshot-ocr.zip`
+Debian and Ubuntu:
+
+```sh
+sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-nld
+```
+
+## Installation
+
+From the repository root, package the extension:
+
+```sh
+gnome-extensions pack --force --out-dir=dist .
+```
+
+Then install and enable the generated package:
+
+```sh
+gnome-extensions install --force dist/screenshot-ocr@shinsekai.tech.shell-extension.zip
+gnome-extensions enable screenshot-ocr@shinsekai.tech
+```
 
